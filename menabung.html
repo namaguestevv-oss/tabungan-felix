@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menabung - Felix</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#fff;color:#000;padding-bottom:30px}
+header{text-align:center;padding:24px 16px 6px;background:#000;color:#fff;border-bottom-left-radius:24px;border-bottom-right-radius:24px}
+header h1{font-size:28px}
+header p{font-size:13px;opacity:.85;margin-top:6px}
+.container{max-width:520px;margin:auto;padding:16px}
+
+/* Anime Cowo Melambai */
+.anime-wrap{display:flex;justify-content:center;margin:16px 0 4px}
+.anime{position:relative;width:160px;height:200px}
+/* kepala */
+.head{position:absolute;top:0;left:50%;transform:translateX(-50%);width:110px;height:105px;background:#fff;border:3px solid #000;border-radius:50%;z-index:3}
+.hair{position:absolute;top:-8px;left:-4px;width:118px;height:55px;background:#000;border-radius:50% 50% 40% 40%;clip-path:polygon(0 100%,5% 30%,20% 0,40% 25%,55% 0,75% 20%,95% 10%,100% 100%,80% 60%,60% 45%,40% 65%,20% 50%)}
+.eye{position:absolute;top:58px;width:12px;height:12px;background:#000;border-radius:50%}
+.eye.l{left:28px}.eye.r{right:28px}
+.eye::after{content:'';position:absolute;top:2px;left:2px;width:4px;height:4px;background:#fff;border-radius:50%}
+.smile{position:absolute;top:78px;left:50%;transform:translateX(-50%);width:22px;height:10px;border:2.5px solid #000;border-top:none;border-radius:0 0 20px 20px}
+.blush{position:absolute;top:72px;width:14px;height:8px;background:#ddd;border-radius:50%;opacity:.8}
+.blush.l{left:14px}.blush.r{right:14px}
+/* badan */
+.body{position:absolute;top:98px;left:50%;transform:translateX(-50%);width:95px;height:92px;background:#000;border-radius:18px;z-index:2}
+.body::after{content:'FELIX';position:absolute;top:38px;left:50%;transform:translateX(-50%);color:#fff;font-weight:bold;font-size:11px;letter-spacing:2px}
+/* tangan kiri diam */
+.arm-l{position:absolute;top:108px;left:22px;width:22px;height:58px;background:#fff;border:3px solid #000;border-radius:20px;z-index:1;transform:rotate(15deg)}
+.hand-l{position:absolute;bottom:-10px;left:0;width:22px;height:20px;background:#fff;border:3px solid #000;border-radius:50%}
+/* tangan kanan melambai */
+.arm-r{position:absolute;top:82px;right:18px;width:22px;height:62px;background:#fff;border:3px solid #000;border-radius:20px;z-index:4;transform-origin:bottom center;animation:wave 1.1s ease-in-out infinite}
+.hand-r{position:absolute;top:-14px;left:-2px;width:26px;height:24px;background:#fff;border:3px solid #000;border-radius:50%;font-size:14px;text-align:center;line-height:20px}
+@keyframes wave{0%,100%{transform:rotate(-18deg)}50%{transform:rotate(28deg)}}
+.leg{position:absolute;bottom:0;width:24px;height:22px;background:#000;border-radius:0 0 10px 10px}
+.leg.l{left:52px}.leg.r{right:52px}
+.wave-text{text-align:center;font-weight:bold;font-size:14px;margin-top:2px}
+.wave-text span{display:inline-block;animation:bounce 1.2s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+
+.card{border:2.5px solid #000;border-radius:18px;padding:18px;margin-top:14px;background:#fff}
+.card.black{background:#000;color:#fff}
+.big-label{font-size:13px;letter-spacing:1px;opacity:.8}
+.big-money{font-size:38px;font-weight:bold;margin:6px 0 2px;word-break:break-all}
+.sub{font-size:13px;opacity:.8}
+.progress{height:18px;border:2px solid #000;border-radius:999px;overflow:hidden;background:#fff;margin-top:12px}
+.progress div{height:100%;background:#000;width:0%;transition:.4s}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;font-size:13px}
+.btn{display:block;width:100%;background:#000;color:#fff;text-align:center;padding:15px;border-radius:999px;font-weight:bold;font-size:15px;border:2px solid #000;cursor:pointer;margin-top:12px;text-decoration:none}
+.btn.white{background:#fff;color:#000}
+.btn.small{display:inline-block;width:auto;padding:10px 16px;font-size:13px;margin:0}
+.btn.gray{background:#eee;color:#000;border-color:#000}
+input{width:100%;padding:13px;border:2px solid #000;border-radius:12px;margin-top:8px;font-size:15px;background:#fff;color:#000}
+.notif{background:#f2f2f2;border:2px solid #000;border-radius:14px;padding:12px;margin-top:14px;font-size:14px;line-height:1.5}
+.notif b{font-size:15px}
+.chip{display:inline-block;border:1.5px solid #000;padding:5px 10px;border-radius:999px;font-size:12px;margin:4px 4px 0 0;cursor:pointer;background:#fff}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:99;padding:16px}
+.modal.open{display:flex}
+.modal-box{background:#fff;border:3px solid #000;border-radius:18px;padding:18px;width:100%;max-width:420px}
+.history{margin-top:12px}
+.h-item{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #ddd;font-size:13px}
+footer{text-align:center;font-size:12px;opacity:.6;margin-top:16px}
+</style>
+</head>
+<body>
+<header><h1>selamat menabung👀</h1><p>Yuk kumpulin sedikit demi sedikit, lama-lama jadi banyak!</p></header>
+
+<div class="container">
+  <!-- ANIMASI ANIME COWO -->
+  <div class="anime-wrap">
+    <div class="anime">
+      <div class="arm-l"><div class="hand-l"></div></div>
+      <div class="head">
+        <div class="hair"></div>
+        <div class="eye l"></div><div class="eye r"></div>
+        <div class="blush l"></div><div class="blush r"></div>
+        <div class="smile"></div>
+      </div>
+      <div class="body"></div>
+      <div class="arm-r"><div class="hand-r">👋</div></div>
+      <div class="leg l"></div><div class="leg r"></div>
+    </div>
+  </div>
+  <div class="wave-text"><span>👋</span> Hai Felix! Semangat menabung ya! <span>👋</span></div>
+
+  <!-- KOTAK BESAR SALDO -->
+  <div class="card black">
+    <div class="big-label">💰 TOTAL TABUNGAN KAMU</div>
+    <div class="big-money" id="saldoText">Rp 0</div>
+    <div class="sub" id="saldoSub">Belum ada tabungan. Yuk mulai dari Rp 1.000!</div>
+    <div class="progress"><div id="bar"></div></div>
+    <div class="row"><span>Target: <b id="targetText">Belum diatur</b></span><span id="persenText">0%</span></div>
+    <div class="row"><span>Sisa ke target: <b id="sisaText">-</b></span><span id="statusText">Ayo mulai!</span></div>
+  </div>
+
+  <!-- UBAH NOMINAL -->
+  <button class="btn" onclick="openModal()">✏️ UBAH NOMINAL</button>
+  <p style="text-align:center;font-size:12px;margin-top:6px">Klik untuk tambah / tarik / ganti saldo tabungan</p>
+
+  <!-- TARGET -->
+  <div class="card">
+    <b>🎯 Atur Target Menabung</b>
+    <p style="font-size:13px;margin-top:4px">Contoh: Mau beli HP, target Rp 1.000.000</p>
+    <input type="number" id="inputTarget" placeholder="Contoh: 1000000">
+    <button class="btn" onclick="setTarget()">Simpan Target</button>
+    <div style="margin-top:10px">
+      <span class="chip" onclick="quickTarget(100000)">Rp 100rb</span>
+      <span class="chip" onclick="quickTarget(500000)">Rp 500rb</span>
+      <span class="chip" onclick="quickTarget(1000000)">Rp 1jt</span>
+      <span class="chip" onclick="quickTarget(5000000)">Rp 5jt</span>
+    </div>
+  </div>
+
+  <!-- NOTIF -->
+  <div class="notif" id="notifBox">
+    <b>🔔 Notifikasi Menabung</b><br>
+    <span id="notifText">Kamu belum menabung. Yuk mulai menabung sekarang, Felix!</span>
+  </div>
+
+  <!-- TAMBAH CEPAT -->
+  <div class="card">
+    <b>⚡ Tambah Cepat</b>
+    <div style="margin-top:8px">
+      <span class="chip" onclick="tambahCepat(1000)">+ Rp 1.000</span>
+      <span class="chip" onclick="tambahCepat(5000)">+ Rp 5.000</span>
+      <span class="chip" onclick="tambahCepat(10000)">+ Rp 10.000</span>
+      <span class="chip" onclick="tambahCepat(20000)">+ Rp 20.000</span>
+      <span class="chip" onclick="tambahCepat(50000)">+ Rp 50.000</span>
+      <span class="chip" onclick="tambahCepat(100000)">+ Rp 100.000</span>
+    </div>
+    <button class="btn white" onclick="resetAll()">↻ Reset Tabungan Jadi 0</button>
+  </div>
+
+  <!-- RIWAYAT -->
+  <div class="card">
+    <b>📜 Riwayat Menabung</b>
+    <div class="history" id="historyBox"><p style="font-size:13px;opacity:.7">Belum ada riwayat.</p></div>
+  </div>
+  <footer>Web Menabung Felix • Tema Monokrom Hitam Putih</footer>
+</div>
+
+<!-- MODAL UBAH NOMINAL -->
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <h2>Ubah Nominal</h2>
+    <p style="font-size:13px;margin-top:4px">Saldo sekarang: <b id="modalSaldo">Rp 0</b></p>
+    <input type="number" id="inputNominal" placeholder="Masukkan nominal, contoh: 50000">
+    <button class="btn" onclick="tambahSaldo()">➕ Tambah Tabungan</button>
+    <button class="btn white" onclick="tarikSaldo()">➖ Tarik Tabungan</button>
+    <button class="btn" onclick="gantiSaldo()">🔁 Ganti Saldo Jadi Nominal Ini</button>
+    <button class="btn gray" onclick="closeModal()">Tutup</button>
+  </div>
+</div>
+
+<script>
+let data = JSON.parse(localStorage.getItem('tabungFelix') || '{"saldo":0,"target":0,"history":[]}');
+function save(){ localStorage.setItem('tabungFelix', JSON.stringify(data)); }
+function formatRp(n){ return 'Rp ' + Number(n).toLocaleString('id-ID'); }
+function render(){
+  let saldo = data.saldo || 0;
+  let target = data.target || 0;
+  document.getElementById('saldoText').innerText = formatRp(saldo);
+  document.getElementById('modalSaldo').innerText = formatRp(saldo);
+  let persen = target > 0 ? Math.min(100, Math.round(saldo / target * 100)) : 0;
+  document.getElementById('bar').style.width = persen + '%';
+  document.getElementById('persenText').innerText = persen + '%';
+  document.getElementById('targetText').innerText = target > 0 ? formatRp(target) : 'Belum diatur';
+  document.getElementById('sisaText').innerText = target > 0 ? (saldo >= target ? 'Sudah tercapai! 🎉' : formatRp(target - saldo)) : '-';
+  document.getElementById('statusText').innerText = target>0 && saldo>=target ? '🎉 TARGET TERCAPAI!' : target>0 ? 'Semangat!' : 'Ayo mulai!';
+  document.getElementById('saldoSub').innerText = saldo===0 ? 'Belum ada tabungan. Yuk mulai dari Rp 1.000!' : 'Kamu sudah menabung ' + formatRp(saldo) + '. Keren!';
+  // NOTIF
+  let notif = '';
+  if(saldo===0) notif = 'Kamu belum menabung. Yuk mulai menabung sekarang, Felix!';
+  else if(target>0 && saldo>=target) notif = `WOW! Kamu sudah menabung ${formatRp(saldo)} dan TARGET ${formatRp(target)} sudah TERCAPAI! Kamu hebat banget! 🎉`;
+  else if(target>0) notif = `Kamu sudah menabung ${formatRp(saldo)} dari target ${formatRp(target)}. Tinggal ${formatRp(target-saldo)} lagi! Semangat, ${persen}% sudah tercapai!`;
+  else notif = `Kamu sudah menabung ${formatRp(saldo)}. Ayo atur target biar makin semangat!`;
+  document.getElementById('notifText').innerText = notif;
+  // RIWAYAT
+  let h = data.history || [];
+  if(h.length===0) document.getElementById('historyBox').innerHTML = '<p style="font-size:13px;opacity:.7">Belum ada riwayat.</p>';
+  else document.getElementById('historyBox').innerHTML = h.slice().reverse().slice(0,20).map(x=>`<div class="h-item"><span>${x.type} • ${x.date}</span><b>${x.amount}</b></div>`).join('');
+}
+function addHistory(type, amount){
+  let d = new Date(); let date = d.toLocaleDateString('id-ID') + ' ' + d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+  data.history.push({type:type, amount: amount, date: date});
+}
+function openModal(){ document.getElementById('modal').classList.add('open'); document.getElementById('inputNominal').value=''; }
+function closeModal(){ document.getElementById('modal').classList.remove('open'); }
+function tambahSaldo(){
+  let v = parseInt(document.getElementById('inputNominal').value);
+  if(!v || v<=0){ alert('Masukkan nominal yang benar dulu ya!'); return; }
+  data.saldo += v; addHistory('Tambah', '+ ' + formatRp(v)); save(); render(); closeModal(); alert('Berhasil! Tabungan bertambah ' + formatRp(v));
+}
+function tarikSaldo(){
+  let v = parseInt(document.getElementById('inputNominal').value);
+  if(!v || v<=0){ alert('Masukkan nominal yang benar dulu ya!'); return; }
+  if(v > data.saldo){ alert('Saldo tidak cukup! Saldo kamu ' + formatRp(data.saldo)); return; }
+  data.saldo -= v; addHistory('Tarik', '- ' + formatRp(v)); save(); render(); closeModal(); alert('Berhasil tarik ' + formatRp(v));
+}
+function gantiSaldo(){
+  let v = parseInt(document.getElementById('inputNominal').value);
+  if(v==null || isNaN(v) || v<0){ alert('Masukkan nominal yang benar dulu ya!'); return; }
+  data.saldo = v; addHistory('Ganti Saldo', formatRp(v)); save(); render(); closeModal(); alert('Saldo diubah jadi ' + formatRp(v));
+}
+function tambahCepat(v){ data.saldo += v; addHistory('Tambah Cepat', '+ ' + formatRp(v)); save(); render(); alert('Ditambah ' + formatRp(v) + '! Total sekarang ' + formatRp(data.saldo)); }
+function setTarget(){
+  let v = parseInt(document.getElementById('inputTarget').value);
+  if(!v || v<=0){ alert('Masukkan target yang benar dulu ya!'); return; }
+  data.target = v; save(); render(); alert('Target disimpan: ' + formatRp(v));
+}
+function quickTarget(v){ document.getElementById('inputTarget').value = v; setTarget(); }
+function resetAll(){ if(confirm('Yakin reset tabungan jadi Rp 0 dan hapus riwayat?')){ data={saldo:0,target:0,history:[]}; save(); render(); alert('Tabungan direset jadi Rp 0'); } }
+render();
+</script>
+</body>
+</html>
